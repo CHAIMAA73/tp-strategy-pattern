@@ -5,7 +5,7 @@ public class Context {
 
     public Context() {
         // Stratégie par défaut
-        this.strategy = new StrategyImpl1();
+        this.strategy = new DefaultStrategyImpl();
     }
 
     public Context(Strategy strategy) {

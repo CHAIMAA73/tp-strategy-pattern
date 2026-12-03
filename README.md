@@ -2,6 +2,7 @@
 
 **Réalisé par :** Chaimaa Zandar – GLSID3, ENSET Mohammedia
 **Encadrant :** Pr. Mohamed YOUSSFI
+**Vidéo de référence :** [Design Pattern Strategy – YouTube](https://www.youtube.com/watch?v=z_Q20_gWqXw)
 
 ---
 
@@ -21,7 +22,7 @@ Le pattern **Strategy** est un pattern **comportemental** du GoF. Il permet :
 | Participant | Rôle | Dans le projet |
 |---|---|---|
 | Strategy | Interface commune à tous les algorithmes | `Strategy` |
-| ConcreteStrategy | Implémentations concrètes de l'algorithme | `StrategyImpl1`, `StrategyImpl2`, `StrategyImpl3`, `StrategyImpl4` |
+| ConcreteStrategy | Implémentations concrètes de l'algorithme | `DefaultStrategyImpl`, `StrategyImpl1`, `StrategyImpl2`, `StrategyImpl3`, `StrategyImpl4` |
 | Context | Utilise une stratégie et lui délègue le traitement | `Context` |
 
 ## 3. Diagramme de classes
@@ -30,6 +31,9 @@ Le pattern **Strategy** est un pattern **comportemental** du GoF. Il permet :
 classDiagram
     class Strategy {
         <<interface>>
+        +operationStrategy() void
+    }
+    class DefaultStrategyImpl {
         +operationStrategy() void
     }
     class StrategyImpl1 {
@@ -52,6 +56,7 @@ classDiagram
         +getStrategy() Strategy
         +setStrategy(Strategy strategy) void
     }
+    Strategy <|.. DefaultStrategyImpl
     Strategy <|.. StrategyImpl1
     Strategy <|.. StrategyImpl2
     Strategy <|.. StrategyImpl3
@@ -68,6 +73,7 @@ tp-strategy-pattern
 │   └── test-dynamique.png
 ├── src/main/java/ma/enset/strategy
 │   ├── Strategy.java
+│   ├── DefaultStrategyImpl.java
 │   ├── StrategyImpl1.java
 │   ├── StrategyImpl2.java
 │   ├── StrategyImpl3.java
@@ -90,24 +96,25 @@ public interface Strategy {
 Elle définit l'opération commune que chaque stratégie doit implémenter.
 
 ### 5.2 Stratégies concrètes
-Chaque classe `StrategyImplX` implémente `operationStrategy()` avec son propre comportement :
+Chaque classe implémente `operationStrategy()` avec son propre comportement. `DefaultStrategyImpl` représente la stratégie utilisée par défaut :
 ```java
-public class StrategyImpl1 implements Strategy {
+public class DefaultStrategyImpl implements Strategy {
     @Override
     public void operationStrategy() {
-        System.out.println("************************************");
-        System.out.println("Application de la Stratégie 1");
-        System.out.println("************************************");
+        System.out.println("....................................");
+        System.out.println("Application de la Stratégie par défaut");
+        System.out.println("....................................");
     }
 }
 ```
+Les classes `StrategyImpl1`, `StrategyImpl2`, `StrategyImpl3` et `StrategyImpl4` suivent le même principe avec un affichage différent.
 
 ### 5.3 Classe `Context`
 ```java
 public class Context {
     private Strategy strategy;
 
-    public Context() { this.strategy = new StrategyImpl1(); }
+    public Context() { this.strategy = new DefaultStrategyImpl(); }
     public Context(Strategy strategy) { this.strategy = strategy; }
 
     public void effectuerOperation() {
@@ -116,15 +123,16 @@ public class Context {
         System.out.println("---> Fin de l'opération");
     }
 
+    public Strategy getStrategy() { return strategy; }
     public void setStrategy(Strategy strategy) { this.strategy = strategy; }
 }
 ```
-Le `Context` ne connaît que l'interface `Strategy` : il est **faiblement couplé** aux implémentations. La méthode `setStrategy()` permet de changer de stratégie à l'exécution.
+Le `Context` ne connaît que l'interface `Strategy` : il est **faiblement couplé** aux implémentations. Par défaut, il utilise `DefaultStrategyImpl`, et la méthode `setStrategy()` permet de changer de stratégie à l'exécution.
 
 ## 6. Tests
 
 ### 6.1 Changement de stratégie à l'exécution (`Main`)
-Le même objet `Context` exécute successivement les stratégies 1, 2, 3 puis revient à la 1 grâce à `setStrategy()`.
+Le même objet `Context` exécute d'abord la stratégie par défaut (`DefaultStrategyImpl`), puis les stratégies 2, 3 et 1 grâce à `setStrategy()`.
 
 ![Test Main](captures/test-main.png)
 
@@ -148,6 +156,6 @@ La classe `StrategyImpl4` a été ajoutée **sans modifier** ni `Context` ni `Ma
 
 Ce TP a permis de mettre en pratique le pattern **Strategy** :
 - les algorithmes sont encapsulés dans des classes séparées et interchangeables ;
-- le `Context` dépend d'une abstraction et non d'implémentations concrètes ;
+- le `Context` dépend d'une abstraction et non d'implémentations concrètes, avec une stratégie par défaut (`DefaultStrategyImpl`) ;
 - la stratégie peut être changée à l'exécution, et même chargée dynamiquement par réflexion ;
 - l'ajout d'une nouvelle stratégie (`StrategyImpl4`) ne nécessite aucune modification du code existant, ce qui illustre le principe **Open/Closed**.
