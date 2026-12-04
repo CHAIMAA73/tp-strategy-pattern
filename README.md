@@ -2,7 +2,6 @@
 
 **Réalisé par :** Chaimaa Zandar – GLSID3, ENSET Mohammedia
 **Encadrant :** Pr. Mohamed YOUSSFI
-**Vidéo de référence :** [Design Pattern Strategy – YouTube](https://www.youtube.com/watch?v=z_Q20_gWqXw)
 
 ---
 
